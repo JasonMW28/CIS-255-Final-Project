@@ -51,32 +51,25 @@ components: {
   },
   methods: {
 
-     async login(){
-          const res= await fetch("http://localhost:3001/api",{
+    async login(){
 
-            method: 'POST',
-            headers:{
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({ password: this.password })
-          });
+    if(this.password === "cardinals"){
 
-          // console.log(res);
-          if(res.ok){
-            const data = await res.json();
-            this.books = data.books;
-            console.log(this.books);
+        const res = await fetch("/db.json");
 
-            this.isLoggedIn= true; 
-            this.errorMessage='';
-          }
-          else{
-            const error = await res.json()
-            this.errorMessage = error.message || 'Login failed. Please try again.';
-          }
+        const data = await res.json();
 
-     }
-  }
+        this.books = data.books;
+
+        this.isLoggedIn = true;
+
+        this.errorMessage = '';
+    }
+    else{
+        this.errorMessage = 'Invalid password';
+    }
+    }
+}
 }
 </script>
 
